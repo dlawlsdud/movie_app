@@ -1,0 +1,8 @@
+{
+    "conpilerOptions":{
+        "jsx": "react-jsx",
+        "checkJs": true,
+        "strict": false
+    },
+    "include": ["src"]
+}
