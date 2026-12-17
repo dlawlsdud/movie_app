@@ -2,7 +2,8 @@
     "conpilerOptions":{
         "jsx": "react-jsx",
         "checkJs": true,            // 자바스크립트(.js, .jsx) 파일도 타입 검사를 함 
-        "strict": false             // 초보자에게 너무 엄격한 검사는 끝
+        "strict": false,
+        "types": ["vite/client"]             // 초보자에게 너무 엄격한 검사는 끝
     },
     "include": ["src"]              // src 폴더 안의 파일만 검사함
 }
