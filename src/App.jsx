@@ -6,14 +6,15 @@ import Navigation from './components/Navigation'
 import Detail from './routes/Detail'
 
 function App() {
+    // return <Home />
     return (
         <HashRouter>
-            <Navigation/>
+            <Navigation />
 
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
-                <Route path="movie-detail" element={<Detail />} />
+                <Route path="/movie-detail" element={<Detail />} />
             </Routes>
         </HashRouter>
     )
