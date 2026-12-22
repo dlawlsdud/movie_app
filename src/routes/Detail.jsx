@@ -1,9 +1,21 @@
-import { useLocation } from 'react-router'
+import { useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 
 function Detail(){
     const location = useLocation()
-    console.log(location)
-    return <span>hello</span>
+    const navigate = useNavigate()
+    
+    useEffect(() => {
+        if (!location.state){
+            navigate('/')
+        }
+    }, [location, navigate])
+    
+    if (location.state) {
+        return <span>{location.state.title}</span>
+    } else {
+        return null
+    }
 }
-
+ 
 export default Detail
