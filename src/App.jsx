@@ -4,8 +4,7 @@ import Movie from './Movie'
 import './App.css'
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY    // .env.local에 적은 API 키를 가져온다
-const MOVIE_URL = `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}
-&language=ko-KR&sort_by=vote_averge.desc&vote_count.gte=1000`
+const MOVIE_URL = `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&language=ko-KR&sort_by=vote_average.desc&vote_count.gte=1000`
 const GENRE_URL = `https://api.themoviedb.org/3/genre/movie/list?api_key=${API_KEY}&language=ko-KR`
 const IMG_URL = 'https://image.tmdb.org/t/p/w342'
 
@@ -23,13 +22,13 @@ class App extends React.Component {
         //console.log(movies.data.results)
         const {
             data: { genres },
-        } = await axios.get(GENRE_URL)
+        } = await axios.get(GENRE_URL)        
         this.setState({ movies, genres, isLoading: false })
-    }
-    
-    getGenreName = (genreId) => {
+    }    
+
+    getGenreNames = (genreIds) => {
         const { genres } = this.state
-        return genres.map((id) => genres.find((genre) => genre.id === id).name)
+        return genreIds.map((id) => genres.find((genre) => genre.id === id).name)
     }
 
     componentDidMount() {
@@ -46,7 +45,7 @@ class App extends React.Component {
                         <span className="loader__text">Loading...</span>
                     </div>
                 ) : (
-                    <div class="movies">
+                    <div className="movies">
                         {movies.map((movie) => {
                             return (
                                 <Movie
@@ -61,6 +60,9 @@ class App extends React.Component {
                         })}
                     </div>
                 )}
+                <footer className="footer">
+                    This product uses the TMDB API but is not endorsed or certified by TMDB.
+                </footer>                
             </section>
         )
     }
